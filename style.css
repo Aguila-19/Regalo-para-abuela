@@ -1,0 +1,163 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 25px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  animation: appear 1.2s ease;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1.2s infinite;
+}
+
+h1 {
+  color: #d6336c;
+  font-size: 32px;
+  margin-top: 10px;
+}
+
+h2 {
+  color: #8a2d4e;
+  font-size: 20px;
+  margin: 10px 0 20px;
+}
+
+.message {
+  color: #444;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.poem {
+  margin: 25px 0;
+  padding: 18px;
+  background: #fff0f5;
+  border-left: 5px solid #d6336c;
+  border-radius: 15px;
+  color: #6a1b3a;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.phrase {
+  color: #d6336c;
+  font-weight: bold;
+  font-size: 17px;
+  min-height: 45px;
+}
+
+button {
+  margin: 18px 0;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #d6336c;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #a61e4d;
+  transform: scale(1.05);
+}
+
+.signature {
+  margin-top: 15px;
+  color: #555;
+  font-size: 16px;
+}
+
+.signature strong {
+  color: #d6336c;
+}
+
+.flowers::before,
+.flowers::after {
+  content: "🌸 🌷 🌹 🌼";
+  position: fixed;
+  font-size: 25px;
+  animation: float 8s linear infinite;
+  opacity: 0.7;
+}
+
+.flowers::before {
+  top: -40px;
+  left: 10%;
+}
+
+.flowers::after {
+  top: -60px;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-50px) rotate(0deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 25px 18px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .message,
+  .signature {
+    font-size: 15px;
+  }
+}
